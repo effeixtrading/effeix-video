@@ -2,7 +2,7 @@
 <html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Effeix, impara il trading passo dopo passo</title>
 <link rel="icon" href="logo.png"><link rel="canonical" href="https://effeix.com/"><meta property="og:title" content="Effeix, impara il trading passo dopo passo"><meta property="og:description" content="Un percorso didattico su Telegram: esempi pratici, notizie economiche e strategie automatiche. Si parte gratis."><meta property="og:image" content="https://effeix.com/copertina.jpg"><meta property="og:url" content="https://effeix.com/">
-<meta name="claude:search" content="Pagina di presentazione di Effeix, percorso didattico su Telegram su gold e valute. Un grafico a candele dorate e blu scorre dietro ai personaggi 3D Leo e robot, le tre sale hanno la forma di candele, un telefono mostra i messaggi in arrivo, il prezzo, il confronto tra rischiare l'1% e il 10%. Landing page, sito vetrina con animazione.">
+<meta name="claude:search" content="Pagina di presentazione di Effeix, percorso didattico su Telegram su gold e valute. Un grafico a candele dorate e blu scorre dietro ai personaggi 3D Leo e robot, le tre sale hanno la forma di candele, un telefono mostra i messaggi in arrivo, il prezzo, il confronto tra rischiare l'1% e il 10%, e il video. Landing page, sito vetrina con animazione.">
 <meta name="description" content="Effeix: percorso didattico sul trading, con esempi pratici su gold e valute, notizie economiche e strategie automatiche. Si parte gratis.">
 <style>
 @font-face{font-family:D;src:url(display.woff2) format('woff2');font-weight:300 900;font-display:swap}
@@ -28,7 +28,7 @@ header{background:linear-gradient(#080d1c,#13214e);border-bottom:1px solid var(-
 </style>
 <header><div class="top"><span><img src="logo.png" alt="">Effeix</span><nav><a href="#sale">Le sale</a><a href="#msg">I messaggi</a><a href="#prezzo">Abbonamento</a><a href="https://t.me/effeixtrading">Telegram</a></nav></div>
 <div class="hero"><div class="in"><h1>Impara a leggere il mercato, candela dopo candela</h1><div><p>Un percorso didattico su Telegram, con esempi pratici su gold e valute e notizie economiche. L'obiettivo: arrivare a fare da solo.</p>
-<div class="cta"><a class="btn" href="https://t.me/effeixtrading">Entra nella sala gratuita</a><a class="btn alt" href="#sale">Scopri le sale</a></div></div></div></div>
+<div class="cta"><a class="btn" href="https://t.me/effeixtrading">Entra nella sala gratuita</a><a class="btn alt" href="#video">Guarda il video</a></div></div></div></div>
 <div class="palco"><canvas id="gr" aria-hidden="true"></canvas><picture><source srcset="fermo.webp" media="(prefers-reduced-motion:reduce)"><img id="duo" src="vivo.webp" width="840" height="760" alt="Leo saluta accanto al robot Effeix"></picture><button id="stop" type="button">Ferma il grafico</button></div></header>
 
 <style>
@@ -86,13 +86,13 @@ header{background:linear-gradient(#080d1c,#13214e);border-bottom:1px solid var(-
 <div class="az"><button class="btn" type="button" id="ri" style="border:0;cursor:pointer">Riprova</button><span id="er" aria-live="off">Errori: 0</span></div><p class="es">La regola della sala: 1% per operazione, mai oltre il 3%, e mai con i soldi che ti servono per vivere.</p></div></section>
 
 <style>
-
+#video .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,310px);gap:clamp(28px,7vw,100px);align-items:center}video{width:100%;aspect-ratio:9/16;border-radius:16px;background:#0a0f1e}
 dl{margin:28px 0 0}dt{font:700 21px/1.2 D,sans-serif}dd{margin:4px 0 22px;color:var(--t);max-width:34em}
-@media(max-width:760px){}
+@media(max-width:760px){#video .in{grid-template-columns:minmax(0,1fr)}video{max-width:310px;margin:auto}}
 footer{border-top:1px solid var(--l);padding:clamp(32px,4vw,52px) max(5vw,18px) 32px}.f{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px 40px}.f span{display:flex;align-items:center;gap:11px;font:800 21px D,sans-serif}.f img{width:42px}.f nav{display:flex;flex-wrap:wrap;gap:6px 28px}.f a{color:var(--w);text-decoration:none;padding:10px 0}.f a:hover{text-decoration:underline;text-underline-offset:5px}.k{margin-top:22px!important;font-size:14px;color:var(--t)}
 </style>
-<section class="band" id="inizia"><div class="in"><div><h2>Prima la testa, poi il mercato</h2><dl><dt>Studia</dt><dd>Capisci che cosa stai facendo prima di aprire un'operazione.</dd><dt>Allenati in demo</dt><dd>Soldi finti ed errori che non costano nulla. Il conto reale viene dopo.</dd><dt>Decidi tu</dt><dd>Il broker è il tuo e ogni scelta resta tua.</dd></dl></div>
-</div></section>
+<section class="band" id="video"><div class="in"><div><h2>Prima la testa, poi il mercato</h2><dl><dt>Studia</dt><dd>Capisci che cosa stai facendo prima di aprire un'operazione.</dd><dt>Allenati in demo</dt><dd>Soldi finti ed errori che non costano nulla. Il conto reale viene dopo.</dd><dt>Decidi tu</dt><dd>Il broker è il tuo e ogni scelta resta tua.</dd></dl></div>
+<video controls playsinline preload="metadata" poster="copertina.jpg?v=3" src="presentazione.mp4?v=3"></video></div></section>
 <footer><div class="in"><div class="f"><span><img src="logo.png" alt="">Effeix</span><nav><a href="https://t.me/effeixtrading">Telegram</a><a href="https://www.tiktok.com/@effeixtrading">TikTok</a><a href="mailto:effeixtrading@gmail.com">effeixtrading@gmail.com</a></nav></div>
 <p class="k">Effeix è un progetto didattico: non offriamo consulenza finanziaria, non gestiamo soldi di altri e non promettiamo guadagni. Gli esempi servono per esercitarsi in demo. Le strategie della sala Bot girano su un nostro conto reale, quindi possiamo avere operazioni aperte sugli stessi mercati. Il trading comporta il rischio di perdere tutto il capitale. Il grafico animato è solo decorativo: non mostra prezzi reali.</p></div></footer>
 <script>
