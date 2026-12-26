@@ -59,7 +59,7 @@ dl{margin:28px 0 0}dt{font:700 21px/1.2 D,sans-serif}dd{margin:4px 0 22px;color:
 </style>
 <section class="band" id="sale"><div class="in"><h2>Due sale, si parte da quella gratuita</h2><p class="sub">Per entrare in Effeix Free non serve un broker convenzionato, un deposito o una carta.</p><div class="r">
 <article><h3>Effeix Free</h3><b>Sala pubblica, gratis</b><ul><li>Notizie economiche ogni giorno</li><li>Esempi operativi su gold e valute, da provare in demo</li><li>Di solito uno o due al giorno, quando il mercato lo permette</li><li>I risultati, comprese le perdite</li><li>Le regole per gestire il rischio</li></ul></article>
-<article><h3>Effeix VIP</h3><b>Con l'abbonamento, in apertura</b><ul><li>Più esempi in tempo reale, con ingresso, stop e obiettivi</li><li>Aggiornamenti mentre l'esempio è aperto, e com'è finito</li><li>Notizie prima e dopo i dati</li><li>Come leggiamo noi il mercato, su gold e valute</li></ul>
+<article><h3>Effeix VIP</h3><b>Con l'abbonamento</b><ul><li>Più esempi in tempo reale, con ingresso, stop e obiettivi</li><li>Aggiornamenti mentre l'esempio è aperto, e com'è finito</li><li>Notizie prima e dopo i dati</li><li>Come leggiamo noi il mercato, su gold e valute</li></ul>
 <h4>Entrano nella VIP, senza costi in più</h4><ul class="ar"><li>Videocorsi e materiale didattico</li><li>Indicatori creati da noi</li><li>Sistemi automatici da provare in demo</li></ul></article>
 </div></div></section>
 
@@ -162,10 +162,39 @@ window.__bt=(s,p,k)=>{const r=calc(pick(s,p,k));return[r.n,r.c,r.dd]};
 @media(max-width:760px){.p{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band" id="prezzo"><div class="in p"><div><h2>Un solo abbonamento, tutta la VIP</h2><p class="sub">Mensile o annuale, dentro trovi le stesse cose. Il prezzo copre il lavoro che c'è dietro: aggiornamenti, prove sulle strategie e gestione della sala. Nessun broker obbligatorio: non siamo affiliati con nessuno.</p></div>
-<div><p class="ap">In apertura</p><div class="ms">
-<div class="c"><b>Mensile</b><span class="pz"><strong>30 €</strong> al mese</span><small>Si rinnova da solo ogni mese. Disdici quando vuoi.</small></div>
-<div class="c"><b>Annuale <em>Promo: sconto 17%</em></b><span class="pz"><s aria-label="Invece di 360 euro">360 €</s> <strong>300 €</strong> all'anno</span><small>Sono 25 € al mese: risparmi 60 € rispetto a 12 mesi da 30 €. Paghi una volta sola e non si rinnova da solo: alla scadenza rinnovi tu, al prezzo in vigore quel giorno.</small></div></div>
-<p class="iv">Prezzi IVA inclusa.</p><p class="n">Gli abbonamenti non sono ancora attivi. Intanto puoi entrare nella <a href="https://t.me/effeixtrading">sala gratuita</a> e leggere le <a href="condizioni.html">condizioni</a>.</p></div></div></section>
+<div><fieldset class="ms"><legend>Scegli come pagare</legend>
+<label><input type="radio" name="m" value="1" checked><span class="c"><b>Mensile</b><span class="pz"><strong>30 €</strong> al mese</span><small>Si rinnova da solo ogni mese. Disdici quando vuoi.</small></span></label>
+<label><input type="radio" name="m" value="12"><span class="c"><b>Annuale <em>Promo: sconto 17%</em></b><span class="pz"><s aria-label="Invece di 360 euro">360 €</s> <strong>300 €</strong> all'anno</span><small>Sono 25 € al mese: risparmi 60 € rispetto a 12 mesi da 30 €. Paghi una volta sola e non si rinnova da solo: alla scadenza rinnovi tu, al prezzo in vigore quel giorno.</small></span></label></fieldset>
+<p class="iv">Prezzi IVA inclusa.</p>
+<button class="btn" id="abb" type="button">Abbonati e paga 30 € al mese</button>
+<a class="btn alt dis" href="https://www.paypal.com/myaccount/autopay/" target="_blank" rel="noopener">Disdici il mensile</a>
+<p class="n">Hai pagato da meno di 14 giorni e ci hai ripensato? <a href="recesso.html">Recedere dal contratto qui</a></p>
+<p class="n" id="abbn" role="status">Prima di pagare vedi un riepilogo completo. Paghi con PayPal e ricevi per e-mail la conferma e il link della sala VIP. Dubbi? <a href="mailto:effeixtrading@gmail.com">effeixtrading@gmail.com</a></p>
+<script>addEventListener('DOMContentLoaded',()=>{const REG='https://script.google.com/macros/s/AKfycby3NrN2CT8v2rBOxLofD9BwoDFTRSso6eL_b71XuEqC5PXxnjuM17-g3X1uZ5Wjz8-j/exec',L={1:'https://www.paypal.com/webapps/billing/plans/subscribe?plan_id=P-9EH5913508020871JNMX7PTI',12:'https://www.paypal.com/ncp/payment/SWKWNYKN32G8U'},$=i=>document.getElementById(i),b=$('abb');let m=1;
+document.querySelectorAll('[name=m]').forEach(x=>{const f=()=>{if(!x.checked)return;m=+x.value;b.textContent=m>1?"Paga 300 € per un anno":'Abbonati e paga 30 € al mese'};x.onchange=f;f()});
+const D=$('ord'),g=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x},me=(d,n)=>{const x=new Date(d),k=x.getDate();x.setDate(1);x.setMonth(x.getMonth()+n);x.setDate(Math.min(k,new Date(x.getFullYear(),x.getMonth()+1,0).getDate()));return x},f=d=>d.toLocaleDateString('it-IT',{day:'numeric',month:'long',year:'numeric'});
+const ok=()=>$('eta').checked&&$('ant').checked&&$('oNo').value.trim()&&$('oEm').validity.valid&&$('oEm').value;
+const agg=()=>{const h=new Date();$('oP').textContent=m>1?'Annuale: 300 €, IVA inclusa':'Mensile: 30 € ogni mese, IVA inclusa';$('oD').textContent=m>1?`Un solo pagamento per 12 mesi dall'attivazione. Nessun rinnovo automatico.`:`A tempo indeterminato. Primo addebito il ${f(h)}, il prossimo il ${f(me(h,1))}. Disdici prima dell'addebito successivo, da PayPal o per e-mail: resti dentro fino alla fine del periodo pagato.`;$('oV').disabled=!ok()};
+for(const k of ['eta','ant','oNo','oEm'])$(k).addEventListener('input',agg);b.onclick=()=>{agg();$('oN').textContent='';D.showModal()};$('oX').onclick=()=>D.close();
+$('oV').onclick=async()=>{const n=$('oN');if(!REG||!L[m]){n.textContent='Bozza: nessun ordine inviato e nessun pagamento.';return}
+$('oV').disabled=true;n.textContent='Registro la richiesta…';try{const x=await(await fetch(REG,{method:'POST',body:JSON.stringify({tipo:'ordine',piano:m>1?'annuale':'mensile',nome:$('oNo').value,email:$('oEm').value,eta:$('eta').checked,avvio:$('ant').checked,sito:$('oSi').value})})).json();if(!x.ok)throw 0;n.textContent=`Ordine ${x.id}. Si apre PayPal…`;location.href=L[m]}catch(e){n.textContent='La richiesta non è partita e non hai pagato nulla. Riprova tra poco o scrivi a effeixtrading@gmail.com.';$('oV').disabled=false}}})</script></div></div></section>
+
+<style>
+#ord{width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;border:0;border-radius:16px;background:var(--s);color:var(--w);padding:24px 22px}#ord::backdrop{background:#050812d9}#ord h2{font-size:28px}#ord dl{margin:18px 0 0;max-width:none}#ord dl div{padding:12px 0;border-top:1px solid var(--l)}#ord dt{font:600 15px B,sans-serif;color:var(--t)}#ord dd{margin:3px 0 0;color:var(--w);max-width:none;font-size:16px;line-height:1.5}#ord ul{margin:4px 0;padding-left:20px}#ord a{color:var(--w)}#ord .x{display:flex;gap:12px;margin-top:16px;font-size:15px;line-height:1.45;cursor:pointer}#ord .x input{width:24px;height:24px;margin:0;flex:none;accent-color:var(--g)}#oV,#oX{width:100%;margin-top:16px;cursor:pointer}#oV{border:0}#oV:disabled{background:#3a4263;color:#c3cbe3;cursor:not-allowed}#ord .y{display:grid;gap:6px;margin-top:16px;font-weight:600;font-size:15px}#ord .y input{font:inherit;font-size:17px;padding:12px 13px;border-radius:10px;border:1px solid #6b7bb5;background:var(--n);color:var(--w)}#ord mark{background:var(--g);color:#171204;border-radius:4px;padding:0 5px}#oN{margin-top:12px;font-size:15px}
+</style>
+<dialog id="ord" aria-labelledby="oT"><h2 id="oT">Riepilogo dell'ordine</h2><dl>
+<div><dt>Servizio</dt><dd>EFFEIX, Sala VIP. Accesso personale tramite Telegram, per maggiorenni.</dd></div>
+<div><dt>Piano</dt><dd><b id="oP"></b><br><span id="oD"></span></dd></div>
+<div><dt>Compreso oggi</dt><dd><ul><li>Analisi e notizie su gold e valute</li><li>Segnali per esercitarsi in demo, con ingresso, stop e obiettivi</li><li>Aggiornamenti e risultati, perdite comprese</li></ul></dd></div>
+<div><dt>In arrivo, non ancora compreso</dt><dd>Videocorsi, indicatori, sistemi automatici. Nessuna data di rilascio garantita. La disponibilità durante l'abbonamento non è garantita.</dd></div>
+<div><dt>Accesso</dt><dd>Entro il giorno lavorativo successivo alla conferma dell'ordine, che ricevi per e-mail dopo il pagamento.</dd></div>
+<div><dt>Cosa ti serve</dt><dd>E-mail, account Telegram, connessione internet. Per le esercitazioni serve un conto demo. Oggi non sono compresi strumenti con licenza.</dd></div>
+<div><dt>Da sapere</dt><dd>Uso didattico in demo. Nessun numero minimo di segnali e nessun rendimento garantito.</dd></div>
+<div><dt>Fornitore</dt><dd>EFFEIX, <a href="legale.html">dati completi del fornitore</a></dd></div>
+<div><dt>Ripensamento</dt><dd>Puoi recedere entro 14 giorni dalla conclusione. Leggi e salva <a href="condizioni.html">condizioni</a>, <a href="rischi.html">avvertenze</a>, <a href="privacy.html">privacy</a> e <a href="recesso.html">modulo di recesso</a>.</dd></div></dl>
+<label class="y">Nome e cognome<input id="oNo" autocomplete="name" maxlength="80"></label><label class="y">E-mail, per la conferma e il link della sala<input id="oEm" type="email" autocomplete="email" maxlength="120" required></label><input id="oSi" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px"><label class="x"><input type="checkbox" id="eta"><span>Ho almeno 18 anni e accetto i Termini e condizioni della Sala VIP.</span></label>
+<label class="x"><input type="checkbox" id="ant"><span>Chiedo che il servizio inizi prima della scadenza dei 14 giorni. Conservo il diritto di recedere entro tale termine con rimborso integrale.</span></label>
+<button class="btn" id="oV" type="button" disabled>Ordine con obbligo di pagare</button><p style="font-size:14px;margin:10px 0 0">Su PayPal il pagamento risulta intestato a Centro Forniture s.r.l.s.</p><button class="btn alt" id="oX" type="button">Cambia piano o annulla</button><p id="oN" role="status"></p></dialog>
 
 <style>
 #domande{border-top:1px solid var(--l)}.dm{margin-top:28px;max-width:820px}.dm details{border-top:1px solid var(--l)}.dm details:last-child{border-bottom:1px solid var(--l)}.dm summary{cursor:pointer;padding:18px 0;font:600 19px/1.35 D,sans-serif;color:var(--w)}.dm summary:focus-visible{outline:3px solid var(--g);outline-offset:2px}.dm a{color:var(--w)}.dm p{color:var(--t);margin:0 0 20px;max-width:42em}
