@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="format-detection" content="telephone=no">
+<title>Prova Demo, Effeix</title>
+<link rel="icon" href="logo.png"><link rel="canonical" href="https://effeix.com/prova"><meta name="description" content="Un grafico simulato per esercitarsi a comprare e vendere con soldi virtuali e imparare a gestire il rischio. Senza registrazione e senza broker."><meta property="og:title" content="Prova Demo, Effeix"><meta property="og:description" content="Un grafico simulato per imparare a gestire il rischio. Senza registrazione e senza broker."><meta property="og:image" content="https://effeix.com/copertina.jpg"><meta property="og:url" content="https://effeix.com/prova">
+<style>
+@font-face{font-family:D;src:url(display.woff2) format('woff2');font-weight:300 900;font-display:swap}
+@font-face{font-family:B;src:url(testo.woff2) format('woff2');font-weight:300 700;font-display:swap}
+:root{color-scheme:dark;--n:#080d1c;--s:#111932;--l:#26315a;--w:#f3f5fb;--t:#aab4d2;--g:#f0b63e;--b:#3d74f2;--r:#ff8d80;--v:#8fd3b0}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--n);color:var(--w);font:17px/1.55 B,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:D,system-ui,sans-serif;font-weight:750;line-height:1.1;margin:0;letter-spacing:-.015em;text-wrap:balance}p{margin:0}a{color:var(--w);text-underline-offset:3px}
+.in{max-width:1160px;margin:auto;padding:0 max(4vw,16px)}
+button,select{font:700 16px D,system-ui,sans-serif;color:var(--w);touch-action:manipulation}button{cursor:pointer;border:0}:focus-visible{outline:3px solid #fff;outline-offset:2px}h2:focus{outline:none}
+.btn{display:flex;align-items:center;justify-content:center;min-height:54px;padding:8px 24px;border-radius:10px;font:700 17px/1.2 D,sans-serif;text-decoration:none;text-align:center;background:var(--g);color:#171204}.btn.alt{background:#0b1226;color:var(--w);box-shadow:inset 0 0 0 1.5px #4d5d94}
+.top{display:flex;align-items:center;justify-content:space-between;padding-top:12px;padding-bottom:12px}.top a{display:flex;align-items:center;gap:11px;min-height:44px;text-decoration:none}.top a:first-child{font:800 21px D,sans-serif}.top img{width:42px}
+.avv{position:sticky;top:0;z-index:5;background:#1b2650;font-size:13px;line-height:1.35}.avv p{padding-top:7px;padding-bottom:7px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header class="in top"><a href="index.html"><img src="logo.png" alt="">Effeix</a><a href="https://t.me/effeixtrading">Sala pubblica</a></header>
+<div class="avv" role="note"><p class="in"><b>Soldi virtuali.</b> I risultati di questa prova non valgono per il futuro. Il trading reale comporta il rischio di perdere il capitale.</p></div>
+<main>
+<style>
+#via{padding-top:34px;padding-bottom:20px;max-width:760px}#via h1{font-size:clamp(35px,6vw,56px)}#via p{color:#ccd4ea;margin-top:14px}
+fieldset{border:0;padding:0;margin:26px 0 18px}legend{font:600 19px D,sans-serif;padding:0;margin-bottom:12px}.sal{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.sal label{position:relative;cursor:pointer}.sal [type=radio]{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}.sal span{display:flex;align-items:center;justify-content:center;min-height:58px;border-radius:10px;background:var(--s);box-shadow:inset 0 0 0 1.5px var(--l);font:750 20px D,sans-serif}.sal [type=radio]:checked+span{background:var(--b);box-shadow:none}.sal [type=radio]:focus-visible+span{outline:3px solid #fff;outline-offset:2px}
+.sal.tre{grid-template-columns:repeat(3,1fr)}.tre span{font-size:17px}#sV{position:relative;width:104px;border:0;border-bottom:1.5px solid #8f9bc4;background:none;color:var(--w);font:750 20px D,sans-serif;text-align:right;padding:4px;margin-right:6px;border-radius:0}#sV::placeholder{color:#ccd4ea;opacity:1}#via .er{font-size:14px;margin-top:10px;color:var(--t)}#via .er.no{color:var(--r)}#via fieldset+fieldset{margin-top:0}#via .btn{width:100%}@media(min-width:620px){.sal:not(.tre){grid-template-columns:repeat(4,1fr)}#via .btn{width:auto;min-width:240px}}
+</style>
+<section class="in" id="via"><h1>Prova Demo</h1><p>Compra e vendi gold con soldi virtuali, su un grafico simulato. Non serve un conto e non ti registri. Quello che conta qui è quanto rischi, non quanto guadagni.</p>
+<fieldset><legend>Con quale saldo virtuale parti?</legend><div class="sal"><label><input type="radio" name="s" value="100"><span>100 €</span></label><label><input type="radio" name="s" value="500"><span>500 €</span></label><label><input type="radio" name="s" value="1000" checked><span>1.000 €</span></label><label class="alt"><input type="radio" name="s" value="x" id="sX" aria-label="Altro saldo"><span><input id="sV" inputmode="numeric" autocomplete="off" maxlength="9" placeholder="Altro" aria-label="Scrivi il saldo, da 50 a 100.000 euro"> €</span></label></div><p class="er" id="sE" role="status">Oppure scrivilo tu, da 50 a 100.000 €.</p></fieldset>
+<fieldset><legend>Com'è il mercato oggi?</legend><div class="sal tre"><label><input type="radio" name="m" value="0.45"><span>Lento</span></label><label><input type="radio" name="m" value="1" checked><span>Normale</span></label><label><input type="radio" name="m" value="1.8"><span>Mosso</span></label></div></fieldset>
+<button class="btn" id="ini" type="button">Inizia la prova</button></section>
+
+<style>
+#gio{padding-top:8px;padding-bottom:12px;scroll-margin-top:56px}
+.num{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;margin:0 0 6px}.num dt{font-size:13px;line-height:1.3;color:var(--t)}.num dd{margin:0;font:750 19px/1.25 D,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.gr{position:relative;background:#0b1125;border-radius:12px;overflow:hidden}#cv{display:block;width:100%;height:clamp(140px,calc(100svh - 482px),420px)}.gr>span{position:absolute;left:8px;top:7px;padding:2px 8px;border-radius:6px;background:#1b2650;font-size:13px;line-height:1.45}
+.sc{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.sc label{font-size:13px;line-height:1.3;color:var(--t);white-space:nowrap}.sc select,.sc input{display:block;width:100%;min-height:44px;margin-top:3px;padding:0 6px;border-radius:9px;border:1px solid #6b7bb5;background:var(--n);color:var(--w);font:700 16px D,system-ui,sans-serif}
+.cm{grid-template-columns:repeat(3,1fr);margin:6px 0;align-items:end}.cm button,.giu button{min-height:44px;border-radius:9px;background:#1b2650}.giu{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}.giu button{background:var(--s);font-size:15px}
+@media(max-width:350px){.num dd{font-size:16px}.sc{gap:5px}.sc select,.sc input{padding:0 3px}.sc label{font-size:12.5px}}.sc.fe{opacity:.45}
+#msg{margin:8px 0;padding:8px 12px;border-radius:9px;background:var(--s);font-size:15px;line-height:1.38;min-height:58px;display:flex;align-items:center}#msg.a1{background:#3a2f12;box-shadow:inset 0 0 0 1px var(--g)}#msg.a2{background:#4b1a1d;box-shadow:inset 0 0 0 2px var(--r)}
+.az{position:sticky;bottom:0;padding:6px 0 8px;background:var(--n);display:grid;grid-template-columns:1fr 1fr;gap:10px}.az button{min-height:60px;border-radius:11px;font-size:19px;line-height:1.15}.az small{display:block;font:500 14px B,sans-serif;font-variant-numeric:tabular-nums}#ve{background:var(--b)}#co{background:var(--g);color:#171204}#ch{grid-column:1/-1;background:var(--w);color:#0a1022}.az button:disabled{opacity:.5;cursor:default}
+@media(min-width:900px){#gio{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:0 24px;align-items:start;padding-top:20px}#cv{height:min(520px,calc(100svh - 220px))}.sx{grid-row:1}.dx .sc{grid-template-columns:1fr 1fr;gap:12px}#msg{min-height:84px;margin:14px 0}}
+dialog{border:0;border-radius:14px;background:#18214a;color:var(--w);padding:24px 20px;width:min(420px,calc(100vw - 32px))}dialog::backdrop{background:#04071366}dialog h2{font-size:25px}dialog p{margin:10px 0 20px;color:#ccd4ea}dialog .btn{width:100%;margin-top:10px}
+</style>
+<section class="in" id="gio" hidden aria-label="Prova"><div class="sx">
+<dl class="num"><div><dt>Saldo virtuale</dt><dd id="nS"></dd></div><div><dt>In corso</dt><dd id="nA"></dd></div><div><dt>Ora simulata</dt><dd id="nC"></dd></div></dl>
+<div class="gr"><canvas id="cv" role="img" aria-label="Grafico simulato a candele del gold"></canvas><span>Grafico simulato, non in diretta</span></div>
+<div class="sc cm"><button type="button" id="pa">Pausa</button><label>Timeframe<select id="xF"><option value="1">M1</option><option value="5" selected>M5</option><option value="15">M15</option><option value="30">M30</option><option value="60">H1</option><option value="240">H4</option><option value="1440">D1</option></select></label><label>Velocità<select id="xV"><option value="0.25">0,25×</option><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option></select></label></div></div>
+<div class="dx"><div class="sc" id="sc"><label>Ragiona in<select id="xM"><option value="p">%</option><option value="l">Lotti</option></select></label><label id="lR">Rischio<select id="xR"><option value="50">0,5%</option><option value="100" selected>1%</option><option value="200">2%</option><option value="300">3%</option><option value="500">5%</option><option value="1000">10%</option></select></label><label id="lL" hidden>Size<input id="xL" inputmode="decimal" autocomplete="off" maxlength="6" value="0,01"></label><label>Stop loss<select id="xS"><option value="0">No</option><option value="200">2 €</option><option value="300">3 €</option><option value="500" selected>5 €</option><option value="1000">10 €</option><option value="1500">15 €</option></select></label><label>Take profit<select id="xT"><option value="0">No</option><option value="200">2 €</option><option value="300">3 €</option><option value="500">5 €</option><option value="1000" selected>10 €</option><option value="1500">15 €</option><option value="2000">20 €</option><option value="3000">30 €</option></select></label></div>
+<div id="msg"><span id="mt" role="status"></span></div>
+<div class="az"><button type="button" id="ve">Vendi<small id="pV"></small></button><button type="button" id="co">Compra<small id="pC"></small></button><button type="button" id="ch" hidden>Chiudi<small id="pH"></small></button></div><div class="giu"><button type="button" id="ri">Ricomincia</button><button type="button" id="fi">Riepilogo</button></div></div></section>
+<dialog id="dl" aria-labelledby="dT"><h2 id="dT">Stai aprendo senza stop loss</h2><p id="dP"></p><button class="btn" type="button" id="dS">Metti uno stop a 5 €</button><button class="btn alt" type="button" id="dN">Apri senza stop</button><button class="btn alt" type="button" id="dA">Non aprire</button></dialog>
+
+<style>
+#fin{padding-top:30px;padding-bottom:20px;max-width:760px}#fin h2{font-size:clamp(31px,5vw,44px)}#fin h3{font-size:20px;margin-bottom:6px}#fin .sub{color:var(--t);margin-top:10px}
+.rq{margin:22px 0}.rq div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--l)}.rq dt{color:var(--t)}.rq dd{margin:0;font:700 18px D,sans-serif;text-align:right}
+.cs{display:grid;gap:12px}.cs>div{border-radius:12px;padding:18px;background:var(--s)}.cs p{color:#ccd4ea}
+#fin details{margin:18px 0}summary{cursor:pointer;font:700 17px D,sans-serif;padding:11px 0}#ops{list-style:none;margin:0;padding:0;font-size:15px}#ops li{padding:9px 0;border-top:1px solid var(--l)}
+.inv{margin-top:26px;padding:24px 20px;border-radius:14px;background:var(--b)}.inv p{margin:8px 0 18px}#fin>.btn{width:100%;margin-top:14px}
+@media(min-width:620px){.cs{grid-template-columns:1fr 1fr}}
+</style>
+<section class="in" id="fin" hidden><h2 id="fT" tabindex="-1">Come hai gestito il rischio</h2><p class="sub">Una prova sola dice poco: con prezzi casuali si può chiudere sopra o sotto anche sbagliando tutto. Guarda il metodo, non il saldo.</p>
+<dl class="rq" id="rq"></dl><div class="cs"><div><h3>Una cosa fatta bene</h3><p id="fB"></p></div><div><h3>Una da migliorare</h3><p id="fM"></p></div></div>
+<details id="dO"><summary>Le tue operazioni</summary><ol id="ops"></ol></details>
+<button class="btn alt" type="button" id="an">Ricomincia</button>
+<div class="inv"><h3>Vuoi continuare a esercitarti?</h3><p>Nella sala gratuita trovi notizie economiche ed esempi operativi da provare in demo, perdite comprese.</p><a class="btn" href="https://t.me/effeixtrading">Entra nella sala gratuita</a></div></section>
+
+<style>
+#com{padding-top:18px;padding-bottom:30px;max-width:760px}#com summary{border-top:1px solid var(--l)}#com ul{margin:0 0 12px;padding-left:20px;color:#ccd4ea;font-size:16px}#com li{margin:7px 0}
+footer{border-top:1px solid var(--l);padding:20px 0 28px;font-size:14px;color:var(--t)}footer nav{display:flex;flex-wrap:wrap;gap:0 22px}footer nav a{padding:11px 0}
+</style>
+<section class="in" id="com"><details><summary>Come funziona</summary><ul>
+<li><b>Il grafico è inventato.</b> I movimenti sono generati a caso sul tuo dispositivo, con prezzi in euro per oncia. Non c'è uno schema da indovinare.</li>
+<li><b>Spread: 0,30 €.</b> È la differenza tra il prezzo a cui compri e quello a cui vendi: ogni operazione parte in perdita di questo costo.</li>
+<li><b>Stop loss e take profit</b> chiudono da soli quando il prezzo arriva al livello. Una vendita si chiude al prezzo di acquisto, la linea tratteggiata sottile.</li>
+<li><b>Percentuale o lotti.</b> In % scegli quanto rischiare e la size la calcoliamo noi. In lotti la scrivi tu, come dal broker, e ti diciamo quanto rischi. Sul gold 0,01 lotti sono un'oncia: se il prezzo si muove di 1 €, il risultato cambia di 1 €. È la size minima.</li>
+<li><b>Timeframe.</b> Cambia solo quanto tempo c'è in ogni candela: 1 minuto in M1, un'ora in H1, un giorno intero in D1. Il mercato è lo stesso.</li>
+<li><b>Dal vivo è più difficile.</b> Qui mancano commissioni, slittamento e margine, cioè i soldi che il broker blocca per tenere aperta l'operazione.</li>
+<li><b>Non raccogliamo dati.</b> Quando chiudi la pagina la prova sparisce.</li></ul></details></section>
+</main>
+<footer><div class="in"><nav aria-label="Documenti"><a href="index.html">Home</a><a href="rischi.html">Avvertenze sui rischi</a><a href="privacy.html">Privacy e cookie</a><a href="legale.html">Informazioni legali</a></nav><p>Effeix è un progetto didattico: non offriamo consulenza finanziaria e non promettiamo guadagni.</p></div></footer>
+<script>
+{
+// Conti in numeri interi: prezzi e saldo in centesimi, size in centesimi di lotto (1 = 0,01 lotti = 1 oncia).
+// Il mercato è fatto di candele da un minuto; gli altri timeframe le raggruppano.
+const $=i=>document.getElementById(i),SPREAD=30,TICK=6,GIRO=600,PRIMA=60*1440+540,PASSO=117; // 60 giorni di storico, poi 10 ore dalle 09:00; a 1× una candela M5 dura 3,5 secondi
+const nf=(v,d=2)=>v.toLocaleString('it-IT',{minimumFractionDigits:d,maximumFractionDigits:d,useGrouping:'always'});
+const eu=c=>(c<0?'−':'')+nf(Math.abs(c)/100)+' €',seg=c=>(c>0?'+':'')+eu(c),pz=c=>nf(c/100),pc=x=>nf(x,Math.abs(x-Math.round(x))<.05?0:1)+'%';
+const val=(dir,da,a,q)=>dir*(a-da)*q,lotti=q=>nf(q/100),leggi=t=>{t=t.trim().replace(',','.');return/^\d*\.?\d+$/.test(t)?Math.floor(+t*100+1e-6):0};
+const con=(a,x)=>{const t=pc(x);return(/^(8|11|1[,%])/.test(t)?{il:"l'",al:"all'"}[a]:a+' ')+t}; // l'1%, il 5%
+const ora=i=>{const m=i%1440;return String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0')},etic=i=>{const d=(PRIMA/1440|0)-(i/1440|0);return tf<240?ora(i):d?`−${d} gg`:'oggi'};
+const gau=()=>{let u=0;while(!u)u=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(6.283185307*Math.random())};
+let C,p,h,vol,k,S0,S,pos,ops,on,vel=1,acc=0,last=0,fermo=0,lo,hi,nota='',vivo=false,mk=1,tf=5,raz=[],rtf=0;
+
+function candela(){h=.9835*h+.0923*gau();vol=36*mk*Math.exp(h);C.push({o:p,h:p,l:p,c:p});k=0}
+function muovi(d){p=Math.max(1000,p+d);const c=C[C.length-1];c.c=p;c.h=Math.max(c.h,p);c.l=Math.min(c.l,p);k++}
+const passo=()=>muovi(Math.round(gau()*vol*(Math.random()<.01?3.5:1)));
+const uscita=()=>pos.dir>0?p:p+SPREAD,corso=()=>pos?val(pos.dir,pos.da,uscita(),pos.q):0;
+const piano=()=>{const inL=$('xM').value=='l',sl=+$('xS').value,tp=+$('xT').value,d=sl||500,v=+$('xR').value/100;let q=inL?leggi($('xL').value):Math.floor(Math.round(S*v/100)/d),min=0;if(!inL&&q<1){q=1;min=1}const ris=d*q,pct=ris/S*100;return{sl,tp,q,min,v,ris,pct,pre:tp*q,no:q<1||q>10000?1:ris>S?2:0}};
+
+function apri(dir){const x=piano();if(pos||x.no)return;const da=dir>0?p+SPREAD:p;
+ pos={dir,da,q:x.q,sl:x.sl?da-dir*x.sl:0,tp:x.tp?da+dir*x.tp:0,dS:x.sl,dT:x.tp,ris:x.ris,pctS:x.pct,S,n:C.length,peg:0};nota='';guardia();agg()}
+function chiudi(a,come){const o=pos;let r=val(o.dir,o.da,a,o.q);if(S+r<0)r=-S;o.a=a;o.r=r;o.come=come;o.m=C.length;S+=r;ops.push(o);pos=null;
+ nota={stop:`Stop loss: ${seg(r)}. È la perdita che avevi deciso prima di entrare.`,obiettivo:`Take profit: ${seg(r)}. `+(o.dS?`Per cercarli rischiavi ${eu(o.ris)}.`:'Ma senza stop la perdita possibile non aveva un limite.'),mano:`Chiusa da te: ${seg(r)}.`+(o.dS?` Rischiavi ${eu(o.ris)}.`:''),fine:`Fine della prova: chiusa a ${seg(r)}.`,saldo:'Saldo finito: senza stop loss la perdita è arrivata fino in fondo.'}[come];guardia()}
+function guardia(){fermo=performance.now()+600;setTimeout(()=>vivo&&agg(),620)} // evita i doppi tocchi
+function controlla(){if(!pos)return;const u=uscita(),d=pos.dir;pos.peg=Math.min(pos.peg,corso());
+ if(pos.sl&&d*(u-pos.sl)<=0)chiudi(pos.sl,'stop');else if(pos.tp&&d*(u-pos.tp)>=0)chiudi(pos.tp,'obiettivo');else if(S+corso()<=0)chiudi(u,'saldo')}
+function avanza(){if(k>=TICK){if(C.length-PRIMA>=GIRO){if(pos)chiudi(uscita(),'fine');riepilogo();return}candela()}passo();controlla();if(S<=0)riepilogo()}
+
+function agg(){if(!vivo)return;const f=corso(),x=piano(),bl=performance.now()<fermo,m=$('msg');
+ $('nS').textContent=eu(S);$('nA').textContent=pos?seg(f):'Nessuna';$('nC').textContent=ora(C.length-1);
+ $('sc').className=pos?'sc fe':'sc';for(const i of['xM','xR','xL','xS','xT'])$(i).disabled=!!pos;$('ve').hidden=$('co').hidden=!!pos;$('ch').hidden=!pos;$('ch').disabled=bl;$('ve').disabled=$('co').disabled=bl||!!x.no;
+ $('pV').textContent='a '+pz(p);$('pC').textContent='a '+pz(p+SPREAD);
+ let t,c='';
+ if(pos){$('pH').textContent=`a ${pz(uscita())}, risultato ${seg(f)}`;t=`${pos.dir>0?'Acquisto':'Vendita'} di ${lotti(pos.q)} lotti a ${pz(pos.da)}. `+(pos.dS?`Se tocca lo stop perdi ${eu(pos.ris)}.`:'Senza stop: la perdita non ha un limite.');if(!pos.dS)c='a2';else if(pos.pctS>3.05)c='a2';else if(pos.pctS>1.05)c='a1'}
+ else if(x.no==1)t='Scrivi una size da 0,01 a 100 lotti, per esempio 0,02.';
+ else if(x.no==2){c='a2';t=`Saldo insufficiente: con ${lotti(x.q)} lotti ${x.sl?'lo stop costerebbe':'bastano 5 € di movimento per perdere'} ${eu(x.ris)}.`}
+ else{const dieci=Math.round((1-(1-x.pct/100)**10)*100),L=lotti(x.q)+' lotti';
+  if(!x.sl){c='a2';t=`${L} senza stop loss: non decidi tu quanto puoi perdere. Ogni 5 € di movimento contrario sono ${eu(x.ris)}.`}
+  else if(x.pct>1.05){c=x.pct>3.05?'a2':'a1';t=x.min?`Il minimo è 0,01 lotti: rischi ${eu(x.ris)}, ${con('il',x.pct)}, non ${con('il',x.v)}. Uno stop più vicino riduce il rischio.`:c=='a2'?`Rischio alto: ${L}, ${eu(x.ris)}, ${con('il',x.pct)} del saldo. Dieci errori di fila ne cancellano circa ${con('il',dieci)}.`:`${L}: rischi ${eu(x.ris)}, ${con('il',x.pct)} del saldo. Dieci errori di fila ne tolgono circa ${con('il',dieci)}.`}
+  else t=nota||`${L}: rischi ${eu(x.ris)}, ${con('il',x.pct)} del saldo`+(x.tp?`, per cercare ${eu(x.pre)}.`:'.');
+  if(nota&&c)t=nota+' '+(x.sl?`Ora rischieresti ${con('il',x.pct)}.`:'Ora non hai uno stop.')}
+ if($('mt').textContent!==t)$('mt').textContent=t;m.className=c;disegna()}
+
+const cv=$('cv'),g=cv.getContext('2d');let W=0,H=0;
+function misura(){const r=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;if(!W)return;cv.width=W*r;cv.height=H*r;g.setTransform(r,0,0,r,0,0);lo=hi=0;if(vivo)disegna()}
+function gruppo(i){const e=Math.min(C.length,(i+1)*tf),a=C[i*tf],q={o:a.o,h:a.h,l:a.l,c:C[e-1].c};for(let j=i*tf+1;j<e;j++){q.h=Math.max(q.h,C[j].h);q.l=Math.min(q.l,C[j].l)}return q}
+function disegna(){if(!W||!C)return;const A=66,P=W<600?9:12,w=P-3,N=Math.ceil(C.length/tf),n=Math.min(N,Math.floor((W-A-8)/P)),V=[];if(rtf!==tf){rtf=tf;raz=[]}while(raz.length<N-1)raz.push(gruppo(raz.length));for(let i=N-n;i<N;i++)V.push(i<N-1?raz[i]:gruppo(i));let a=p,b=p+SPREAD;for(const c of V){a=Math.min(a,c.l);b=Math.max(b,c.h)}
+ if(pos)for(const v of[pos.da,pos.sl,pos.tp])if(v){a=Math.min(a,v);b=Math.max(b,v)}
+ const m=(b-a)*.07+40;a-=m;b+=m;if(!hi){lo=a;hi=b}lo=a<lo?a:lo+(a-lo)*.06;hi=b>hi?b:hi+(b-hi)*.06;
+ const T=34,Y=v=>T+(hi-v)/(hi-lo)*(H-T-26),R=W-A;g.clearRect(0,0,W,H);g.font='13px B,system-ui,sans-serif';g.textBaseline='middle';
+ const st=[100,200,500,1000,2000,5000,10000].find(s=>(hi-lo)/s<6)||20000;g.lineWidth=1;g.fillStyle='#aab4d2';for(let v=Math.ceil(lo/st)*st;v<hi;v+=st){const y=Y(v);g.strokeStyle='#ffffff12';g.beginPath();g.moveTo(0,y);g.lineTo(R,y);g.stroke();if(Math.abs(y-Y(p))>17)g.fillText(nf(v/100,0),R+6,y)}
+ V.forEach((c,i)=>{const x=R-6-(n-i)*P+P/2;g.fillStyle=c.c>=c.o?'#f0b63e':'#3d74f2';g.fillRect(x-.75,Y(c.h),1.5,Math.max(1,Y(c.l)-Y(c.h)));const y=Y(Math.max(c.o,c.c));g.fillRect(x-w/2,y,w,Math.max(1.5,Y(Math.min(c.o,c.c))-y));if((N-n+i)%6==0&&x>22&&x<R-18){g.fillStyle='#aab4d2';g.textAlign='center';g.fillText(etic((N-n+i)*tf),x,H-9);g.textAlign='start'}});
+ g.setLineDash([2,4]);g.strokeStyle='#ffffff55';g.beginPath();g.moveTo(0,Y(p+SPREAD));g.lineTo(R,Y(p+SPREAD));g.stroke();g.setLineDash([]);g.strokeStyle='#ffffffa0';g.beginPath();g.moveTo(0,Y(p));g.lineTo(R,Y(p));g.stroke();
+ if(pos)for(const[v,t,c]of[[pos.tp,'Take profit','#8fd3b0'],[pos.da,pos.dir>0?'Comprato':'Venduto','#f3f5fb'],[pos.sl,'Stop loss','#ff8d80']]){if(!v)continue;const y=Y(v);g.strokeStyle=c;g.lineWidth=1.5;g.setLineDash([7,4]);g.beginPath();g.moveTo(0,y);g.lineTo(R,y);g.stroke();g.setLineDash([]);const s=t+' '+pz(v),q=g.measureText(s).width+12,m=Math.max(60,Math.min(H-56,Y(pos.da))),e=v===pos.da?m:v>pos.da?Math.max(41,Math.min(y,m-19)):Math.max(y,m+19);g.fillStyle=c;g.beginPath();g.roundRect(6,e-9,q,18,4);g.fill();g.fillStyle='#0a1022';g.fillText(s,12,e+.5)} // le etichette non si coprono mai
+ g.fillStyle='#fff';g.beginPath();g.roundRect(R,Y(p)-10,A-2,20,4);g.fill();g.fillStyle='#0a1022';g.fillText(pz(p),R+5,Y(p)+.5)}
+
+function giro(t){if(!vivo||!on)return;if(last){acc+=Math.min(120,t-last)*vel;let z=0;while(acc>=PASSO&&vivo&&on){acc-=PASSO;avanza();z=1}if(z&&vivo)agg()}last=t;requestAnimationFrame(giro)}
+function corri(v){if(on===v)return;on=v;last=0;$('pa').textContent=v?'Pausa':'Riprendi';if(v)requestAnimationFrame(giro)}
+const vista=v=>{for(const i of['via','gio','fin'])$(i).hidden=i!==v};
+function inizia(s){S=S0=s*100;const scelto=+document.querySelector('[name=m]:checked').value;mk=1;rtf=0;C=[];ops=[];pos=null;nota='';h=0;acc=0;lo=hi=0;fermo=0;p=1e7;for(let i=0;i<PRIMA;i++){if(i==PRIMA-1440)mk=scelto;candela();for(let j=0;j<TICK;j++)passo()}const sp=350000+Math.round((Math.random()-.5)*20000)-p;p+=sp;for(const c of C){c.o+=sp;c.h+=sp;c.l+=sp;c.c+=sp}candela();passo();vivo=true;on=false;vista('gio');misura();corri(true);agg();$('gio').scrollIntoView()}
+function ricomincia(){vivo=false;on=false;vista('via');scrollTo(0,0)}
+
+function giudizio(){const n=ops.length,senza=ops.filter(o=>!o.dS).length,mx=Math.max(0,...ops.map(o=>o.pctS)),una=n==1;
+ let dopo=0,alza=0,corto=0;ops.forEach((o,i)=>{const q=ops[i-1];if(q&&q.r<0){if(o.n-q.m<=5)dopo++;if(o.ris>q.ris*1.05)alza++}if(o.dS&&o.dT&&o.dT<o.dS)corto++});
+ const B=!n?'Hai guardato il mercato senza entrare. Aspettare è una scelta.':!senza&&mx<=1.05?(una?'Hai messo lo stop e hai rischiato non più dell\'1%.':'Hai messo sempre lo stop e non hai mai rischiato più dell\'1% per operazione.'):!senza?(una?'Hai messo lo stop: sapevi prima quanto potevi perdere.':'Hai messo sempre lo stop: sapevi prima quanto potevi perdere.'):senza<n?`In ${n-senza} operazioni su ${n} hai deciso la perdita massima prima di entrare.`.replace('In 1 operazioni','In 1 operazione'):n<=3?'Hai fatto poche operazioni, senza inseguire ogni movimento.':'Sei arrivato al riepilogo: rivedere le operazioni è il modo giusto di imparare.';
+ const M=!n?'Riprova con una sola operazione: rischio all\'1% e stop loss già messo.':senza?`${senza==1?'Un\'operazione era':senza+' operazioni erano'} senza stop loss. Mettilo prima di entrare: così decidi tu quanto puoi perdere.`:mx>1.05&&ops.every(o=>o.pctS<=1.05||o.q==1)?`Con il tuo saldo anche 0,01 lotti, la size minima, pesa: sei arrivato ${con('al',mx)}. Uno stop più vicino o un saldo più alto aiutano.`:mx>3.05?`Hai rischiato fino ${con('al',mx)} in un colpo solo. Riprova restando all'1%: gli errori pesano molto meno.`:alza?'Dopo una perdita hai alzato il rischio. È il modo più rapido per peggiorarla: tieni sempre la stessa percentuale.':mx>1.05?`Sei arrivato ${con('al',mx)} di rischio. Prova a restare entro l'1%.`:dopo?'Sei rientrato subito dopo una perdita. Lascia passare qualche minuto e chiediti perché entri.':corto?'In qualche caso il take profit era più vicino dello stop: rischiavi più di quanto cercavi.':n>10?`${n} operazioni sono tante, e ognuna paga lo spread. Prova a sceglierne meno.`:'Prima di entrare scrivi in una riga perché lo fai. Poi rileggila quando hai chiuso.';
+ return{B,M,mx,senza}}
+function riepilogo(){if(pos)chiudi(uscita(),'fine');vivo=false;on=false;const j=giudizio(),n=ops.length,peg=Math.max(0,...ops.filter(o=>!o.dS).map(o=>-Math.min(o.peg,o.r)/o.S*100)),sp=ops.reduce((a,o)=>a+val(1,0,SPREAD,o.q),0);
+ const R=[['Operazioni',n],['Saldo virtuale',`da ${eu(S0)} a ${eu(S)}`],['Rischio più alto',!n?'Nessuno':j.senza?'Senza limite':pc(j.mx)+' del saldo']];if(j.senza)R.push(['Discesa peggiore',pc(Math.min(100,peg))+' del saldo']);if(n)R.push(['Spread pagato',eu(sp)]);
+ $('rq').replaceChildren(...R.map(([a,b])=>{const d=document.createElement('div'),x=document.createElement('dt'),y=document.createElement('dd');x.textContent=a;y.textContent=b;d.append(x,y);return d}));
+ $('fB').textContent=j.B;$('fM').textContent=j.M;$('dO').hidden=!n;$('dO').open=false;$('ops').replaceChildren(...ops.map((o,i)=>{const l=document.createElement('li');l.textContent=`${i+1}. ${o.dir>0?'Acquisto':'Vendita'} di ${lotti(o.q)} lotti, da ${pz(o.da)} a ${pz(o.a)}: ${seg(o.r)}. ${o.dS?'Rischio '+eu(o.ris):'Senza stop'}. ${{stop:'Chiusa allo stop',obiettivo:'Chiusa al take profit',mano:'Chiusa da te',fine:'Chiusa a fine prova',saldo:'Saldo finito'}[o.come]}.`;return l}));
+ vista('fin');scrollTo(0,0);$('fT').focus({preventScroll:true})}
+
+let dirD=0,era=false;
+const chiedi=d=>{if(performance.now()<fermo||pos)return;if(+$('xS').value)return apri(d);dirD=d;era=on;corri(false);$('dP').textContent=`Se il prezzo va contro di te, nessuno ferma la perdita: può mangiare tutto il saldo. Ogni 5 € di movimento contrario sono ${eu(piano().ris)}.`;$('dl').showModal()};
+const via=()=>{$('dl').close()};$('dl').addEventListener('close',()=>{if(era&&vivo)corri(true);agg()});
+$('dS').onclick=()=>{$('xS').value=500;via();apri(dirD)};$('dN').onclick=()=>{via();apri(dirD)};$('dA').onclick=via;
+$('co').onclick=()=>chiedi(1);$('ve').onclick=()=>chiedi(-1);$('ch').onclick=()=>{if(pos&&performance.now()>=fermo){chiudi(uscita(),'mano');agg()}};
+for(const i of['xR','xS','xT'])$(i).onchange=()=>{nota='';agg()};
+$('xL').oninput=()=>{nota='';agg()};$('xL').onchange=()=>{const q=leggi($('xL').value);if(q)$('xL').value=lotti(q)};
+$('xM').onchange=()=>{const l=$('xM').value=='l';$('lR').hidden=l;$('lL').hidden=!l;nota='';agg()};
+$('xF').onchange=()=>{tf=+$('xF').value;lo=hi=0;disegna()};$('xV').onchange=()=>vel=+$('xV').value;
+const alt=()=>{$('sX').checked=true},nS=()=>+$('sV').value.replace(/[.\s]/g,'').replace(/,.*$/,'');$('sV').onfocus=alt;$('sX').onclick=()=>$('sV').focus();$('sV').onchange=()=>{const n=nS();if(n)$('sV').value=nf(n,0)};$('sV').onkeydown=e=>{if(e.key=='Enter')$('ini').click()};
+$('ini').onclick=()=>{const v=document.querySelector('[name=s]:checked').value,n=v=='x'?nS():+v,ok=n>=50&&n<=100000;$('sE').className=ok?'er':'er no';$('sE').textContent=ok?'Oppure scrivilo tu, da 50 a 100.000 €.':'Scrivi un saldo intero da 50 a 100.000 €.';if(ok)inizia(n);else $('sV').focus()};$('an').onclick=ricomincia;
+$('pa').onclick=()=>corri(!on);
+const conferma=(i,f)=>{const b=$(i),t=b.textContent;let z=0;b.onclick=()=>{clearTimeout(z);if(b.textContent!==t){b.textContent=t;f();return}b.textContent='Sicuro?';z=setTimeout(()=>b.textContent=t,3000)}};conferma('ri',ricomincia);conferma('fi',riepilogo);
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&vivo&&!$('dl').open)corri(false)});
+new ResizeObserver(()=>{if(cv.clientWidth!==W||cv.clientHeight!==H)misura()}).observe(cv);document.fonts&&document.fonts.ready.then(()=>vivo&&disegna());
+window.__prova={stato:()=>({S,S0,p,pos,ops,n:C&&C.length-PRIMA,vivo,on}),muovi:d=>{muovi(d);controlla();if(S<=0)riepilogo();else agg()},avanza:()=>{avanza();agg()},corri,C:()=>C};
+}
+</script></body></html>
