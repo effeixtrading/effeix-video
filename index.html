@@ -48,6 +48,13 @@ dl{margin:28px 0 0}dt{font:700 21px/1.2 D,sans-serif}dd{margin:4px 0 22px;color:
 <div><h3>Nessuna promessa di guadagno</h3><p>Il trading comporta rischi. Ti aiutiamo a conoscerli e a gestirli, non a ignorarli.</p></div>
 </div></div></section>
 
+<style>
+#storia{padding-top:0}.inv{border-radius:14px;background:var(--s);padding:clamp(24px,4vw,44px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px 40px;align-items:center}.inv h2{font-size:clamp(28px,3.4vw,38px)}.inv p{color:var(--t);margin-top:10px;max-width:36em}.inv p.ci{color:var(--g);font-weight:600}
+@media(max-width:760px){.inv{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="storia"><div class="in inv"><div><h2>Perché è nato Effeix</h2><p>Dal Televideo del 2002 ai programmi di oggi: la mia storia, errori compresi.</p><p class="ci">«Il problema non era il grafico, ero io.»</p></div><a class="btn alt" href="storia.html">Leggi la mia storia</a></div></section>
+
+
 
 <style>
 #sale{border-top:1px solid var(--l)}.r{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(20px,3vw,40px);margin-top:36px;align-items:stretch}
@@ -221,7 +228,7 @@ footer{border-top:1px solid var(--l);padding:clamp(32px,4vw,52px) max(5vw,18px) 
 <section class="band" id="contatti"><div class="in ct"><div><h2>Contattaci</h2><p>Hai un dubbio prima di iniziare, o ti serve una mano? Scrivici. Di solito rispondiamo entro 24-48 ore.</p><div class="due"><a class="btn alt" href="https://t.me/AndreaZingarello">Scrivici su Telegram</a></div></div>
 <form id="cF"><label>Nome<input name="nome" maxlength="80" autocomplete="name" required></label><label>La tua e-mail<input name="email" type="email" maxlength="120" autocomplete="email" required></label><label>Messaggio<textarea name="messaggio" maxlength="2000" required></textarea></label><input name="sito" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px"><p>Non inviare password o dati della carta. Usiamo questi dati solo per risponderti: <a href="privacy.html">privacy</a>.</p><button class="btn">Invia il messaggio</button><p id="cS" role="status"></p></form></div>
 <script>{const f=document.getElementById('cF'),n=document.getElementById('cS'),b=f.querySelector('button');f.onsubmit=async e=>{e.preventDefault();b.disabled=true;n.textContent='Invio in corso…';try{const x=await(await fetch('https://script.google.com/macros/s/AKfycby3NrN2CT8v2rBOxLofD9BwoDFTRSso6eL_b71XuEqC5PXxnjuM17-g3X1uZ5Wjz8-j/exec',{method:'POST',body:JSON.stringify({tipo:'contatto',...Object.fromEntries(new FormData(f))})})).json();if(!x.ok)throw 0;f.reset();n.textContent='Messaggio inviato. Ti rispondiamo per e-mail, di solito entro 24-48 ore.'}catch(z){n.innerHTML='Il messaggio non è partito. Riprova, oppure scrivici su Telegram a <a href="https://t.me/AndreaZingarello">@AndreaZingarello</a>.'}b.disabled=false}}</script></section>
-<footer><div class="in"><div class="f"><span><img src="logo.png" alt="">Effeix</span><nav><a href="https://t.me/effeixtrading">Sala pubblica</a><a href="https://www.youtube.com/@effeixtrading">YouTube</a><a href="https://www.tiktok.com/@effeixtrading">TikTok</a><a href="https://www.instagram.com/effeix_trading/">Instagram</a></nav></div>
+<footer><div class="in"><div class="f"><span><img src="logo.png" alt="">Effeix</span><nav><a href="storia.html">La mia storia</a><a href="https://t.me/effeixtrading">Sala pubblica</a><a href="https://www.youtube.com/@effeixtrading">YouTube</a><a href="https://www.tiktok.com/@effeixtrading">TikTok</a><a href="https://www.instagram.com/effeix_trading/">Instagram</a></nav></div>
 <p class="k">Effeix è un progetto didattico: non offriamo consulenza finanziaria, non gestiamo soldi di altri e non promettiamo guadagni. Gli esempi servono per esercitarsi in demo. Alcune strategie operano anche sui conti reali personali dell'autore, che quindi può avere operazioni aperte sugli stessi mercati. Il trading comporta il rischio di perdere tutto il capitale. Il grafico animato è solo decorativo: non mostra prezzi reali.</p><nav class="lg" aria-label="Documenti"><a href="condizioni.html">Termini e condizioni</a><a href="rischi.html">Avvertenze sui rischi</a><a href="privacy.html">Privacy e cookie</a><a href="recesso.html">Diritto di recesso</a><a href="legale.html">Informazioni legali</a></nav><p class="k">Assistenza: <a href="#contatti">Contattaci</a>. P. IVA 02479510741</p><p class="k">Ideato da Andrea Zingarello</p></div></footer>
 <script>
 {
